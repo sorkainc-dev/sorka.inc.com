@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Paneli — sorka.inc</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .admin-wrap{min-height:60vh; padding:40px 0}
+      .guard{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid var(--border); border-radius:16px; padding:18px}
+      .grid{display:grid; gap:14px}
+      .cards{grid-template-columns:repeat(3,1fr)}
+      .card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px}
+      .cmds{display:grid; gap:8px; margin-top:10px}
+      .cmd{display:flex; align-items:center; justify-content:space-between; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid var(--border); border-radius:10px; padding:8px 10px}
+      .cmd .name{font-weight:600}
+      .cmd .run{padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--glass); color:var(--text); cursor:pointer}
+      .user-list{display:grid; gap:8px; margin-top:10px}
+      .user-row{display:grid; grid-template-columns:1.4fr 1fr .8fr auto; gap:8px; align-items:center; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid var(--border); border-radius:10px; padding:8px 10px}
+      .u-name{font-weight:600}
+      .u-status{opacity:.9}
+      .u-actions{display:flex; gap:6px}
+      .u-btn{padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--glass); color:var(--text); cursor:pointer}
+    </style>
+  </head>
+  <body>
+    <main class="container admin-wrap">
+      <section class="guard" id="guard">
+        <h2>Admin Paneli</h2>
+        <p id="guard-msg">Yükleniyor...</p>
+        <div id="admin-content" hidden>
+          <div class="grid cards">
+            <div class="card">
+              <strong>Sistem Durumu</strong>
+              <p>Her şey yolunda ✅</p>
+              <div class="cmds" id="cmds"></div>
+            </div>
+            <div class="card">
+              <strong>Kullanıcılar</strong>
+              <p id="user-stats" style="margin:6px 0 0; opacity:.9"></p>
+              <div class="user-list" id="user-list"></div>
+            </div>
+            <div class="card"><strong>Mesaj Kuyrukları</strong><p>Normal</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      // Basit guard: sadece belirli e‑posta ile giriş yapılmışsa erişim
+      try{
+        const session = JSON.parse(localStorage.getItem('session')||'null') || null;
+        const ok = session && session.email === 'arasdogangil@gmail.com';
+        const guardMsg = document.getElementById('guard-msg');
+        const content = document.getElementById('admin-content');
+        if(ok){
+          const name = session.name || 'Kullanıcı';
+          guardMsg.textContent = `Hoşgeldiniz ${name}`;
+          content.hidden = false;
+          // Rastgele komut listesi
+          const pool = [
+            { name: 'Yeniden Başlat (API)', cmd: 'pm2 restart api' },
+            { name: 'Önbelleği Temizle', cmd: 'redis-cli FLUSHALL' },
+            { name: 'Kuyruk Sağlığı', cmd: 'rabbitmqctl list_queues' },
+            { name: 'Logları Göster', cmd: 'tail -n 100 logs/app.log' },
+            { name: 'DB Yedekle', cmd: 'pg_dump sorka > backup.sql' }
+          ];
+          const sample = pool.sort(()=> Math.random()-0.5).slice(0,3);
+          const cmdsEl = document.getElementById('cmds');
+          sample.forEach(it=>{
+            const row = document.createElement('div');
+            row.className = 'cmd';
+            row.innerHTML = `<span class="name">${it.name}</span><code style="opacity:.8">${it.cmd}</code>`;
+            const btn = document.createElement('button');
+            btn.className = 'run';
+            btn.textContent = 'Kopyala';
+            btn.addEventListener('click', ()=> navigator.clipboard.writeText(it.cmd));
+            row.appendChild(btn);
+            cmdsEl.appendChild(row);
+          });
+
+          // Kullanıcılar: demo aktif kullanıcı listesi (session + kayıtlı kullanıcılar)
+          const users = JSON.parse(localStorage.getItem('users')||'[]');
+          const actives = [
+            { name: session.name || session.email, email: session.email, ip: '192.168.1.10', status: 'aktif', role: session.role || 'user' },
+            ...users.slice(0,6).map((u, i)=>({ name: u.name||u.email, email: u.email, ip: `192.168.1.${20+i}`, status: Math.random()>.3?'aktif':'pasif', role: 'user' }))
+          ];
+          const userStats = document.getElementById('user-stats');
+          const userList = document.getElementById('user-list');
+          userStats.textContent = `${actives.filter(u=>u.status==='aktif').length} aktif / ${actives.length} toplam`;
+          actives.forEach(u=>{
+            const row = document.createElement('div');
+            row.className = 'user-row';
+            row.innerHTML = `
+              <div class="u-name">${u.name}</div>
+              <div class="u-status">${u.email}</div>
+              <div class="u-status">IP: ${u.ip}</div>
+              <div class="u-actions"></div>
+            `;
+            const actions = row.querySelector('.u-actions');
+            const mk = (label)=>{ const b=document.createElement('button'); b.className='u-btn'; b.textContent=label; return b; };
+            const banBtn = mk('IP engelle');
+            const muteBtn = mk('Sustur');
+            const grantBtn = mk('Yetki ver');
+            banBtn.addEventListener('click', ()=> alert(`${u.ip} engellendi (demo)`));
+            muteBtn.addEventListener('click', ()=> alert(`${u.name} susturuldu (demo)`));
+            grantBtn.addEventListener('click', ()=> alert(`${u.name} yetkilendirildi (demo)`));
+            actions.append(banBtn, muteBtn, grantBtn);
+            userList.appendChild(row);
+          });
+        }else{
+          guardMsg.textContent = 'Bu sayfa yalnızca yetkili kullanıcılar için.';
+        }
+      }catch(e){
+        document.getElementById('guard-msg').textContent = 'Erişim doğrulanamadı.';
+      }
+    </script>
+  </body>
+  </html>
+
+

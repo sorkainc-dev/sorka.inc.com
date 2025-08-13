@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sorka.inc — Yazılım Şirketi</title>
+    <meta name="description" content="sorka.inc: Web, mobil ve bulut tabanlı özel yazılım çözümleri. Ürün geliştirme, UX, DevOps ve danışmanlık." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <!-- Kaydırma ilerleme çubuğu -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+    <!-- Dekoratif arka plan katmanı -->
+    <div class="gradient-canvas" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+      <div class="noise"></div>
+    </div>
+
+    <header class="site-header">
+      <nav class="nav container">
+        <a href="#" class="brand" aria-label="sorka.inc ana sayfa">
+          <svg class="logo" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#7C3AED" />
+                <stop offset="50%" stop-color="#06B6D4" />
+                <stop offset="100%" stop-color="#22D3EE" />
+              </linearGradient>
+            </defs>
+            <text x="0" y="28" font-family="Poppins, system-ui" font-weight="800" font-size="28" fill="url(#g)">sorka.inc</text>
+          </svg>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#uzmanlik">Uzmanlık</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#neden">Neden Biz</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+          <li><a href="sorkachat.html">SorkaChat</a></li>
+          <li><a href="ekibimiz.html">Ekibimiz</a></li>
+          <li id="admin-nav" hidden><a href="admin.html">Admin Paneli</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn primary" id="open-auth" aria-label="Giriş veya Kayıt">Giriş / Kayıt</button>
+          <div class="user-shell" id="user-shell" hidden>
+            <button class="avatar" id="user-avatar" aria-haspopup="true" aria-expanded="false">SI</button>
+            <div class="user-menu" id="user-menu" role="menu">
+              <div class="um-name" id="um-name">Kullanıcı</div>
+              <button class="um-item" id="logout-btn" role="menuitem">Çıkış</button>
+            </div>
+          </div>
+          <button class="btn icon" id="theme-toggle" aria-label="Temayı değiştir">☀️</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero container fade-up" id="hero">
+        <div class="hero-content">
+          <h1>
+            Ölçeklenebilir özel yazılım çözümleri
+            <span class="gradient-text">sorka.inc</span> ile.
+          </h1>
+          <p>
+            Web, mobil ve bulutta modern mimarilerle işletmenizi hızlandırın. Ürün geliştirme, UX ve DevOps ekipleriyle uçtan uca teslimat.
+          </p>
+          <div class="cta-group">
+            <a href="#iletisim" class="btn primary lg">İletişime Geç</a>
+            <a href="#uzmanlik" class="btn glass lg">Uzmanlık Alanları</a>
+          </div>
+          <ul class="hero-points">
+            <li>Çevik süreçler</li>
+            <li>Bulut yerel</li>
+            <li>Güvenli mimari</li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <div class="hero-card tilt">
+            <div class="shine"></div>
+            <div class="card-top">
+              <span class="chip">Case</span>
+              <span class="rating" aria-label="Mutlu müşteri">★ 100+</span>
+            </div>
+            <div class="product-visual">
+              <div class="ring r1"></div>
+              <div class="ring r2"></div>
+              <div class="ring r3"></div>
+              <div class="product-circle" style="font-size:28px">{ code }</div>
+            </div>
+            <div class="card-info">
+              <h3>Kurumsal Portal</h3>
+              <p>React + Node + Kubernetes ile yüksek trafikli kurumsal portal.</p>
+              <div class="price-row">
+                <span class="price">FinTech · 6 ay</span>
+                <a class="btn mini" href="#projeler">Detay</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GÜVENEN MARKALAR (Marquee) -->
+      <section class="trusted container fade-up" aria-label="Güvenen markalar">
+        <div class="section-head">
+          <h2>Güvenen Markalar</h2>
+          <p>İş ortaklarımızdan birkaçı.</p>
+        </div>
+        <div class="marquee" role="list">
+          <div class="track">
+            <span class="logo-chip">NovaBank</span>
+            <span class="logo-chip">SkyLogistics</span>
+            <span class="logo-chip">Lumina Health</span>
+            <span class="logo-chip">Pioneer Tech</span>
+            <span class="logo-chip">Atlas Retail</span>
+            <span class="logo-chip">Quantum AI</span>
+          </div>
+          <div class="track" aria-hidden="true">
+            <span class="logo-chip">NovaBank</span>
+            <span class="logo-chip">SkyLogistics</span>
+            <span class="logo-chip">Lumina Health</span>
+            <span class="logo-chip">Pioneer Tech</span>
+            <span class="logo-chip">Atlas Retail</span>
+            <span class="logo-chip">Quantum AI</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJELER -->
+      <section class="products container fade-up" id="projeler">
+        <header class="section-head">
+          <h2>Projeler</h2>
+          <p>Öne çıkan iki ürünümüz.</p>
+        </header>
+        <div class="grid prod-grid stagger">
+          <!-- SorkaChat -->
+          <article class="product-card">
+            <div class="media parallax-area">
+              <div class="tag">Chat</div>
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="SorkaChat gerçek zamanlı mesajlaşma" />
+              <div class="shine"></div>
+            </div>
+            <div class="content">
+              <h3>SorkaChat</h3>
+              <p>Gerçek zamanlı sohbet, dosya paylaşımı ve moderasyon araçlarıyla ekip iletişimi.</p>
+              <div class="meta">
+                <span class="price">React · Node · WebSocket</span>
+                <a class="btn" href="#iletisim">İletişime Geç</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sorka.İo -->
+          <article class="product-card">
+            <div class="media parallax-area">
+              <div class="tag">Platform</div>
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Sorka.İo geliştirici platformu" />
+              <div class="shine"></div>
+            </div>
+            <div class="content">
+              <h3>Sorka.İo</h3>
+              <p>API ilkeli mimari, serverless iş akışları ve geliştirici deneyimi odaklı platform.</p>
+              <div class="meta">
+                <span class="price">Next.js · Serverless · PostgreSQL</span>
+                <a class="btn" href="#iletisim">İletişime Geç</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- RAKAMLARLA -->
+      <section class="metrics container fade-up" aria-label="Rakamlarla sorka.inc">
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="num counter" data-target="120">0</div>
+            <div class="label">Tamamlanan Proje</div>
+          </div>
+          <div class="metric">
+            <div class="num counter" data-target="48">0</div>
+            <div class="label">Kurumsal Müşteri</div>
+          </div>
+          <div class="metric">
+            <div class="num counter" data-target="9">0</div>
+            <div class="label">Ülke</div>
+          </div>
+          <div class="metric">
+            <div class="num counter" data-target="99">0</div>
+            <div class="label">Müşteri Memnuniyeti (%)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEDEN BİZ -->
+      <section class="why container fade-up" id="neden">
+        <header class="section-head">
+          <h2>Neden sorka.inc?</h2>
+          <p>Stratejiden teslimata kadar tam kapsamlı ekip.</p>
+        </header>
+        <div class="grid feature-grid stagger">
+          <article class="feature-card">
+            <div class="ic">⚙️</div>
+            <h3>Mühendislik Disiplini</h3>
+            <p>Domain‑driven tasarım, test odaklı geliştirme ve gözlemlenebilirlik.</p>
+          </article>
+          <article class="feature-card">
+            <div class="ic">🚀</div>
+            <h3>Ölçek ve Performans</h3>
+            <p>Bulut yerel mimarilerle milisaniye seviyesinde yanıt süreleri.</p>
+          </article>
+          <article class="feature-card">
+            <div class="ic">🎨</div>
+            <h3>Tasarım Mükemmelliği</h3>
+            <p>Veri odaklı UX, komponent kütüphaneleri ve design system.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- UZMANLIK ALANLARI -->
+      <section class="categories container fade-up" id="uzmanlik">
+        <header class="section-head">
+          <h2>Uzmanlık Alanları</h2>
+          <p>Ürün geliştirme yaşam döngüsünün her aşamasında yanınızdayız.</p>
+        </header>
+        <div class="grid cat-grid stagger">
+          <a class="cat-card" href="#iletisim">
+            <span class="cat-icon">🌐</span>
+            <div>
+              <h3>Web</h3>
+              <p>React, Next.js, Node.js, .NET</p>
+            </div>
+          </a>
+          <a class="cat-card" href="#iletisim">
+            <span class="cat-icon">📱</span>
+            <div>
+              <h3>Mobil</h3>
+              <p>Flutter, React Native, Swift/Kotlin</p>
+            </div>
+          </a>
+          <a class="cat-card" href="#iletisim">
+            <span class="cat-icon">☁️</span>
+            <div>
+              <h3>Bulut & DevOps</h3>
+              <p>Kubernetes, CI/CD, Observability</p>
+            </div>
+          </a>
+          <a class="cat-card" href="#iletisim">
+            <span class="cat-icon">🎨</span>
+            <div>
+              <h3>UI/UX</h3>
+              <p>Ürün keşfi, prototipleme, test</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      
+
+      
+
+      <!-- İLETİŞİM -->
+      <section class="newsletter container fade-up" id="iletisim">
+        <div class="glass-box">
+          <div class="nl-copy">
+            <h3>Projenizi birlikte hayata geçirelim</h3>
+            <p>Kısa bir not bırakın; 24 saat içinde dönüş yapalım.</p>
+          </div>
+          <form class="nl-form" onsubmit="return false;" aria-label="İletişim formu">
+            <input type="email" placeholder="E‑posta adresiniz" aria-label="E‑posta" required />
+            <button class="btn primary">Gönder</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container foot-grid">
+        <div class="foot-brand">
+          <span class="brand-text">sorka.inc</span>
+          <p>Güzel tasarım, üstün deneyim.</p>
+        </div>
+        <ul class="foot-links">
+          <li><a href="#">Gizlilik</a></li>
+          <li><a href="#">Şartlar</a></li>
+          <li><a href="#">İade Politikası</a></li>
+        </ul>
+        <div class="foot-copy">© <span id="y"></span> sorka.inc — Tüm hakları saklıdır.</div>
+      </div>
+    </footer>
+
+    <!-- Auth modal -->
+    <div class="auth-overlay" id="auth-overlay" hidden></div>
+    <section class="auth-modal" id="auth-modal" role="dialog" aria-labelledby="auth-title" aria-hidden="true">
+      <div class="auth-head">
+        <h3 id="auth-title">Hesabına giriş yap</h3>
+        <button class="close-auth" id="close-auth" aria-label="Kapat">×</button>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Giriş</button>
+        <button class="auth-tab" data-tab="register">Kayıt Ol</button>
+      </div>
+      <div class="auth-body">
+        <form id="login-form" class="auth-form active" novalidate>
+          <input type="email" name="email" placeholder="E‑posta" required />
+          <input type="password" name="password" placeholder="Şifre" required />
+          <div class="remember-row">
+            <label><input type="checkbox" name="remember" /> Beni hatırla</label>
+          </div>
+          <button class="btn primary" type="submit">Giriş Yap</button>
+          <div class="auth-msg" id="login-msg"></div>
+        </form>
+        <form id="register-form" class="auth-form" novalidate>
+          <input type="text" name="name" placeholder="Ad Soyad" required />
+          <input type="email" name="email" placeholder="E‑posta" required />
+          <input type="password" name="password" placeholder="Şifre (en az 6 karakter)" required />
+          <input type="password" name="confirm" placeholder="Şifre (tekrar)" required />
+          <button class="btn primary" type="submit">Kayıt Ol</button>
+          <div class="auth-msg" id="register-msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
