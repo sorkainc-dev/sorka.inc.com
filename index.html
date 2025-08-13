@@ -58,6 +58,7 @@
             </div>
           </div>
           <button class="btn icon" id="theme-toggle" aria-label="Temayı değiştir">☀️</button>
+          <button class="btn icon mobile-toggle" id="mobile-toggle" aria-label="Menüyü aç">☰</button>
         </div>
       </nav>
     </header>
@@ -295,6 +296,22 @@
         <div class="foot-copy">© <span id="y"></span> sorka.inc — Tüm hakları saklıdır.</div>
       </div>
     </footer>
+
+    <!-- Mobil menü -->
+    <div class="mobile-overlay" id="mobile-overlay" hidden></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav>
+        <ul>
+          <li><a href="#uzmanlik">Uzmanlık</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#neden">Neden Biz</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+          <li><a href="sorkachat.html">SorkaChat</a></li>
+          <li><a href="ekibimiz.html">Ekibimiz</a></li>
+          <li id="admin-nav-mobile" hidden><a href="admin.html">Admin Paneli</a></li>
+        </ul>
+      </nav>
+    </aside>
 
     <!-- Auth modal -->
     <div class="auth-overlay" id="auth-overlay" hidden></div>

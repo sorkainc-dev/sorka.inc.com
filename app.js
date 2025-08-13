@@ -65,6 +65,10 @@
   const logoutBtn = document.getElementById('logout-btn');
   const themeToggle = document.getElementById('theme-toggle');
   const adminNav = document.getElementById('admin-nav');
+  const adminNavMobile = document.getElementById('admin-nav-mobile');
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileOverlay = document.getElementById('mobile-overlay');
 
   function openAuth(){
     authOverlay.hidden = false;
@@ -121,10 +125,9 @@
       const label = me.role === 'ceo' ? `CEO ${me.name || me.email}` : (me.name || me.email);
       umName.textContent = label;
     }
-    if(adminNav){
-      const canSeeAdmin = !!me && (me.role === 'ceo' || me.email === 'arasdogangil@gmail.com');
-      adminNav.hidden = !canSeeAdmin;
-    }
+    const canSeeAdmin = !!me && (me.role === 'ceo' || (me && me.email === 'arasdogangil@gmail.com'));
+    if(adminNav) adminNav.hidden = !canSeeAdmin;
+    if(adminNavMobile) adminNavMobile.hidden = !canSeeAdmin;
   }
   updateUiAuth();
   // Sayfa açılınca auth modali göster (remember yoksa her girişte gelir)
@@ -196,6 +199,20 @@
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
+
+  // Mobile drawer events
+  function openMobile(){
+    mobileOverlay.hidden = false;
+    setTimeout(()=> mobileOverlay.classList.add('open'), 0);
+    mobileDrawer.classList.add('open');
+  }
+  function closeMobile(){
+    mobileDrawer.classList.remove('open');
+    mobileOverlay.classList.remove('open');
+    setTimeout(()=> mobileOverlay.hidden = true, 200);
+  }
+  mobileToggle && mobileToggle.addEventListener('click', openMobile);
+  mobileOverlay && mobileOverlay.addEventListener('click', closeMobile);
 
   function updateCart(delta){
     cartCount += delta;
